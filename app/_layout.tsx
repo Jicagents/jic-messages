@@ -6,6 +6,7 @@ import * as Notifications from "expo-notifications";
 import { AppLock } from "../components/AppLock";
 import { prepareNotifications } from "./lib/notifications";
 import { messageIdFromData } from "../lib/messageApi";
+import { smsThreadIdFromData } from "../lib/smsInbox";
 import { loadPrefs } from "../lib/prefsStore";
 import { syncRemindersFromServer } from "../lib/reminders";
 import { colors } from "../lib/theme";
@@ -19,6 +20,14 @@ export default function Layout() {
       if (!response || response.actionIdentifier === "seen") return;
       const key = response.notification.request.identifier;
       if (opened.has(key)) return;
+      // Owner text inbox: a push for a new text carries data.smsThreadId.
+      const threadId = smsThreadIdFromData(response.notification.request.content.data);
+      if (threadId) {
+        opened.add(key);
+        router.push(`/sms/${encodeURIComponent(threadId)}`);
+        Notifications.clearLastNotificationResponse();
+        return;
+      }
       // Server push data.messageId is messages.id (UUID). Do not fall back to a url or call ref.
       const messageId = messageIdFromData(response.notification.request.content.data);
       if (!messageId) return;
