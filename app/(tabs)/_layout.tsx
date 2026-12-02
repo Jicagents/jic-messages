@@ -5,18 +5,25 @@ import { Tabs } from "expo-router/js-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { authorizedFetch } from "../../lib/messageApi";
 import { smsInboxEnabled } from "../../lib/smsInbox";
+import { telehealthEnabled } from "../../lib/telehealth";
+import { th } from "../../lib/telehealthApi";
 import { colors } from "../../lib/theme";
 
-// Bottom navigation: Messages and Settings, plus Texts for profiles the server marks as text-inbox owners.
+// Bottom navigation: Messages and Settings, plus Texts for profiles the server marks as text-inbox owners,
+// and Telehealth when the practice has video visits turned on.
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const [showTexts, setShowTexts] = useState(false);
+  const [showTelehealth, setShowTelehealth] = useState(false);
   useFocusEffect(
     useCallback(() => {
       let cancel = false;
       authorizedFetch("https://jicagents.com/api/mobile/me")
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => { if (!cancel) setShowTexts(smsInboxEnabled(data?.me)); })
+        .catch(() => {});
+      th("status")
+        .then((data) => { if (!cancel) setShowTelehealth(telehealthEnabled(data)); })
         .catch(() => {});
       return () => { cancel = true; };
     }, []),
@@ -45,6 +52,10 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="texts"
         options={{ title: "Texts", href: showTexts ? undefined : null, tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>💬</Text> }}
+      />
+      <Tabs.Screen
+        name="telehealth"
+        options={{ title: "Telehealth", href: showTelehealth ? undefined : null, tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>🎥</Text> }}
       />
       <Tabs.Screen
         name="settings"

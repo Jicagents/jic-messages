@@ -49,7 +49,22 @@
           ]
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      [
+        "@livekit/react-native-expo-plugin",
+        {
+          "android": {
+            "audioType": "communication"
+          }
+        }
+      ],
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": "JIC Messages uses the camera for video visits with patients.",
+          "microphonePermission": "JIC Messages uses the microphone for video visits with patients."
+        }
+      ]
     ],
     "scheme": "jicmessages",
     "extra": {
