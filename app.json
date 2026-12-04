@@ -16,7 +16,11 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.jicagents.messages"
+      "bundleIdentifier": "com.jicagents.messages",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSFaceIDUsageDescription": "JIC Messages uses Face ID to unlock the app and protect your messages."
+      }
     },
     "android": {
       "adaptiveIcon": {
