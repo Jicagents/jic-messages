@@ -1,4 +1,4 @@
-# JIC Messages: HIPAA readiness checklist
+# JIC Reach: HIPAA readiness checklist
 
 Not legal advice. A HIPAA attorney or compliance officer must confirm what applies. No app is "HIPAA compliant" on its own: compliance covers the organization, its vendors and its paperwork.
 

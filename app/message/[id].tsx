@@ -271,7 +271,7 @@ export default function MessageDetail() {
     const channel = effective === "call" ? "a phone call" : effective === "text" ? "a text message" : effective === "email" ? "an email" : "a text and an email";
     Alert.alert(
       "Send outside the app?",
-      `This sends the caller's details by ${channel}. Texts, emails and calls are not secure, so only send what you are allowed to share this way. App notifications keep the message inside JIC Messages.`,
+      `This sends the caller's details by ${channel}. Texts, emails and calls are not secure, so only send what you are allowed to share this way. App notifications keep the message inside JIC Reach.`,
       [
         { text: "Cancel", style: "cancel" },
         { text: "Send anyway", style: "destructive", onPress: () => void send() },
@@ -554,7 +554,7 @@ export default function MessageDetail() {
                       </View>
                     ) : null}
                     {effective ? <Text style={styles.hint}>{METHOD_HINT[effective]}</Text> : null}
-                    {effective && effective !== "app" ? <Text style={styles.hint}>⚠ Not secure: only the app notification keeps the message inside JIC Messages.</Text> : null}
+                    {effective && effective !== "app" ? <Text style={styles.hint}>⚠ Not secure: only the app notification keeps the message inside JIC Reach.</Text> : null}
                   </>
                 ) : null}
 

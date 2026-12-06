@@ -34,7 +34,7 @@ export async function applyReminders(unreadCount: number, repeatMin: RepeatMin) 
   await Notifications.scheduleNotificationAsync({
     identifier: REMINDER_ID,
     content: {
-      title: "JIC Messages",
+      title: "JIC Reach",
       body: "You have unread messages.",
       // iPhone plays this file; on Android the channel's sound and alarm-volume setting decide.
       sound: soundOn ? `${prefs.sound.id}.wav` : false,
