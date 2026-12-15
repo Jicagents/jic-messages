@@ -17,7 +17,11 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.jicagents.messages",
-      "buildNumber": "2"
+      "buildNumber": "2",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSFaceIDUsageDescription": "JIC Reach uses Face ID to unlock the app and protect your messages."
+      }
     },
     "android": {
       "adaptiveIcon": {

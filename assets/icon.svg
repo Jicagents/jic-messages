@@ -1,14 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
 <rect width="1024" height="1024" fill="#0C2340"/>
-<g transform="translate(195.05,645.34)" style="color:#F6F3EC"><g fill="currentColor" transform="scale(0.43 -0.43)">
-<path transform="translate(0.0,0)" d="M308 -12Q170 -12 96.5 49.0Q23 110 23 239V248H230V240Q230 193 247.5 173.0Q265 153 301 153Q337 153 354.5 173.0Q372 193 372 240V688H593V239Q593 110 519.5 49.0Q446 -12 308 -12Z"/>
-<path transform="translate(667.0,0)" d="M594 288 747 0H499L377 251H295V0H74V688H495Q569 688 621.5 659.5Q674 631 700.5 582.5Q727 534 727 477Q727 414 693.0 363.0Q659 312 594 288ZM440 531H295V404H440Q466 404 484.0 422.5Q502 441 502 468Q502 495 484.0 513.0Q466 531 440 531Z"/>
-</g></g>
-    <path d="M268 635
-             C 400 692, 555 688, 700 600
-             C 770 555, 810 515, 830 470
-             C 790 545, 720 590, 610 618
-             C 480 648, 370 646, 268 635 Z"
-          fill="#19B3D2"/>
-    
+<g transform="translate(112.64,112.64) scale(24.9600)">
+    <g>
+      <!-- reach waves -->
+      <path d="M22.6 10.6a7.0 7.0 0 0 1 0 10.8" fill="none" stroke="#19B3D2" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M25.4 8.0a10.6 10.6 0 0 1 0 16.0" fill="none" stroke="#19B3D2" stroke-width="2.3" stroke-linecap="round"/>
+      <!-- head -->
+      <circle cx="13.2" cy="16.2" r="7.5" fill="#F6F3EC"/>
+      <!-- headset band -->
+      <path d="M7.6 15.3a5.8 5.8 0 0 1 11.2 0" fill="none" stroke="#0C2340" stroke-width="1.9" stroke-linecap="round"/>
+      <!-- ear cups -->
+      <rect x="5.7" y="14.4" width="2.9" height="4.8" rx="1.3" fill="#19B3D2"/>
+      <rect x="17.8" y="14.4" width="2.9" height="4.8" rx="1.3" fill="#19B3D2"/>
+      <!-- mic boom + tip -->
+      <path d="M20.0 18.4c.45 2.5-1.55 4.0-3.5 3.7" fill="none" stroke="#19B3D2" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="16.3" cy="22.2" r="1.15" fill="#19B3D2"/>
+      <!-- face -->
+      <circle cx="10.7" cy="15.85" r="1.25" fill="#0C2340"/>
+      <circle cx="15.5" cy="15.85" r="1.25" fill="#0C2340"/>
+      <path d="M11.2 18.4c.75 1.05 2.7 1.05 3.5 0" fill="none" stroke="#0C2340" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    </g>
 </svg>
