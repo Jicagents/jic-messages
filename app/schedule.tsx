@@ -20,7 +20,7 @@ export default function MySchedule() {
       if (res.status === 404) {
         const text = await res.text();
         setShifts([]);
-        setNote(text.includes("No organization") ? "No organization is linked to this account." : "The schedule is not available yet. It needs the latest JIC portal update.");
+        setNote(text.includes("No organization") ? "No organization is linked to this account." : "The schedule is not available for this account yet.");
         return;
       }
       if (!res.ok) {

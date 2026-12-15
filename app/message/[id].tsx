@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Alert, View, Text, StyleSheet, Pressable, Linking, ScrollView, TextInput, RefreshControl, ActivityIndicator, KeyboardAvoidingView, Platform, LayoutAnimation, UIManager } from "react-native";
 import { useLocalSearchParams, router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { authorizedFetch, formatApiError, isMessageUuid, messageDetailUrl, routeParam, SignedOutError } from "../../lib/messageApi";
+import { authorizedFetch, formatApiError, messageDetailUrl, routeParam, SignedOutError } from "../../lib/messageApi";
 import { messageContent } from "../../lib/messageFields";
 import { Avatar, Card, ReadPill, ScreenHeader, SectionLabel, Toast } from "../../components/ui";
 import { BOTTOM_GAP, colors, radius, space, type } from "../../lib/theme";
@@ -338,12 +338,6 @@ export default function MessageDetail() {
         <ScrollView contentContainerStyle={[styles.page, { paddingBottom: insets.bottom + BOTTOM_GAP }]}>
           <Card>
             <Text style={styles.body}>{errorText}</Text>
-            {messageId ? (
-              <Text style={styles.muted}>
-                Requested id: {messageId}
-                {isMessageUuid(messageId) ? "" : " (not a message UUID)"}
-              </Text>
-            ) : null}
             <Pressable onPress={refresh} style={styles.linkBtn}><Text style={styles.link}>Try again</Text></Pressable>
             <Pressable onPress={() => router.back()} style={styles.linkBtn}><Text style={styles.link}>Go back</Text></Pressable>
           </Card>

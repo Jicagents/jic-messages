@@ -174,9 +174,9 @@ export async function getPermissionStatus(p: AlertPrefs): Promise<PermissionStat
   return out;
 }
 
-/** Must be called from a button tap. Also asks for Critical Alerts; iOS ignores that until Apple approves the entitlement. */
+/** Must be called from a button tap. Critical Alerts are not requested: that needs a special Apple entitlement this app does not have. */
 export const requestPermissions = () =>
-  requestPermissionsAsync({ ios: { allowAlert: true, allowBadge: true, allowSound: true, allowCriticalAlerts: true } } as any);
+  requestPermissionsAsync({ ios: { allowAlert: true, allowBadge: true, allowSound: true } } as any);
 
 /** Get the Expo push token and register this device with the server. Only registers if permission is granted. */
 export async function registerDevice(api: { registerDevice: (b: { token: string; platform: string; tz: string }) => Promise<void> }) {
