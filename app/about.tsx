@@ -16,8 +16,14 @@ export default function About() {
         <Text style={styles.body}>Messages your JIC receptionist takes, delivered to your phone. By Just Incredible Communications.</Text>
       </Card>
       <View style={{ gap: space.md }}>
+        <PrimaryButton label="Privacy Policy" variant="ghost" onPress={() => Linking.openURL("https://jicagents.com/privacy")} />
         <PrimaryButton label="Open jicagents.com" variant="ghost" onPress={() => Linking.openURL("https://jicagents.com")} />
       </View>
+      <Card>
+        <Text style={styles.body}>
+          Accounts are set up by Just Incredible Communications for client staff. There is no sign-up in this app. To ask about your account or request deletion, email support@jicagents.com.
+        </Text>
+      </Card>
     </Screen>
   );
 }

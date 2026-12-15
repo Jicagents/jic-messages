@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StyleSheet, Text } from "react-native";
+import { Platform, StyleSheet, Text } from "react-native";
 import { Screen } from "../components/Screen";
 import { Card, SectionLabel } from "../components/ui";
 import { Choices } from "../components/Rows";
@@ -40,7 +40,11 @@ export default function AppSecurity() {
       </Card>
       <Card>
         <SectionLabel>Privacy screen</SectionLabel>
-        <Text style={styles.body}>{"Screenshots and screen recordings are blocked, and the app shows a blank cover in the phone's recent-apps view."}</Text>
+        <Text style={styles.body}>
+          {Platform.OS === "android"
+            ? "Screenshots and screen recordings are blocked, and the app shows a blank cover in the phone's recent-apps view."
+            : "When JIC Reach is not on screen, it shows a blank cover in the app switcher so messages are not visible."}
+        </Text>
       </Card>
       <Card>
         <SectionLabel>Your sign-in</SectionLabel>

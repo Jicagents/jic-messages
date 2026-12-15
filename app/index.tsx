@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Linking } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import Constants from "expo-constants";
@@ -132,7 +132,15 @@ export default function Login() {
       router.replace("/inbox");
     } catch (e) {
       manualSignIn.current = false;
-      setError(e instanceof Error && e.message === "Invalid credentials" ? "That email and password don't match. Try again." : e instanceof Error ? e.message : "Sign-in failed");
+      setError(
+        e instanceof Error && e.message === "Invalid credentials"
+          ? "That email and password don't match. Try again."
+          : e instanceof TypeError
+            ? "Could not reach JIC. Check your internet connection and try again."
+            : e instanceof Error
+              ? e.message
+              : "Sign-in failed",
+      );
     } finally {
       setLoading(false);
     }
@@ -198,6 +206,9 @@ export default function Login() {
           {error ? <Text style={styles.error} accessibilityLiveRegion="polite">{error}</Text> : null}
           <PrimaryButton label="Sign In" onPress={handleSignIn} busy={loading} />
         </View>
+        <Pressable onPress={() => Linking.openURL("https://jicagents.com/privacy")} accessibilityRole="link" style={styles.privacyLink}>
+          <Text style={styles.privacyText}>Privacy Policy</Text>
+        </Pressable>
         {checking ? <ActivityIndicator color={colors.teal} style={{ marginTop: space.xl }} /> : null}
       </ScrollView>
     </KeyboardAvoidingView>
@@ -224,4 +235,6 @@ const styles = StyleSheet.create({
   tick: { color: colors.tealInk, fontWeight: "900", fontSize: 13 },
   rememberText: { color: colors.text, fontSize: 15 },
   error: { color: colors.danger, textAlign: "center", marginBottom: space.md },
+  privacyLink: { marginTop: space.xl, padding: space.sm },
+  privacyText: { color: colors.aqua, fontSize: 15, fontWeight: "700" },
 });
