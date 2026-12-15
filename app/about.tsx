@@ -11,7 +11,7 @@ export default function About() {
     <Screen title="About" back>
       <Card style={styles.center}>
         <BrandLogo size={64} style={styles.logo} />
-        <Text style={styles.app}>JIC Messages</Text>
+        <Text style={styles.app}>JIC Reach</Text>
         <Text style={styles.ver}>Version {version}</Text>
         <Text style={styles.body}>Messages your JIC receptionist takes, delivered to your phone. By Just Incredible Communications.</Text>
       </Card>

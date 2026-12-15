@@ -29,7 +29,7 @@ export default function AppSecurity() {
       <Card>
         <SectionLabel>Unlock</SectionLabel>
         <Text style={styles.body}>
-          {"JIC Messages always asks for your fingerprint, face, or phone PIN when it opens. This can't be turned off."}
+          {"JIC Reach always asks for your fingerprint, face, or phone PIN when it opens. This can't be turned off."}
           {screenLock === false ? " This phone has no screen lock set, so set one in your phone's Settings to keep using the app." : ""}
         </Text>
       </Card>

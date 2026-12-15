@@ -79,7 +79,7 @@ function alarmChannelInput({ soundFile, pattern, alarmStream, name, description 
     vibrationPattern: pattern ?? undefined,
     // Only takes effect if the user grants "Do Not Disturb access" to the app in Android settings.
     bypassDnd: true,
-    // Lock screen shows "JIC Messages" only; push bodies are generic anyway.
+    // Lock screen shows "JIC Reach" only; push bodies are generic anyway.
     lockscreenVisibility: AndroidNotificationVisibility.PRIVATE,
     enableLights: true,
     lightColor: "#00C7C7",
@@ -145,7 +145,7 @@ export async function scheduleAlarmTest() {
   const soundOn = prefs.sound.enabled !== false;
   await scheduleNotificationAsync({
     content: {
-      title: "JIC Messages test",
+      title: "JIC Reach test",
       body: "This is how a new message alert sounds.",
       sound: soundOn ? `${prefs.sound.id}.wav` : false,
       data: { test: true },

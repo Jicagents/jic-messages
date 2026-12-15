@@ -60,7 +60,7 @@ export default function NotificationsScreen() {
       <Card>
         <SectionLabel>Permission</SectionLabel>
         <Text style={styles.body}>
-          {perm === "granted" ? "Notifications are allowed for JIC Messages." : perm === "denied" ? "Notifications are turned off for JIC Messages in your phone settings." : "JIC Messages has not been allowed to send notifications yet."}
+          {perm === "granted" ? "Notifications are allowed for JIC Reach." : perm === "denied" ? "Notifications are turned off for JIC Reach in your phone settings." : "JIC Reach has not been allowed to send notifications yet."}
         </Text>
         {perm !== "granted" ? <PrimaryButton style={styles.gap} label={perm === "denied" ? "Open phone settings" : "Allow notifications"} onPress={perm === "denied" ? openSystemSettings : allow} /> : null}
       </Card>

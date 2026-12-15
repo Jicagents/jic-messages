@@ -1,4 +1,4 @@
-# JIC Messages — App Store Checklist
+# JIC Reach — App Store Checklist
 
 Once Apple Developer account is active:
 

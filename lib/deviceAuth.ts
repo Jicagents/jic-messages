@@ -1,6 +1,6 @@
 import * as LocalAuthentication from "expo-local-authentication";
 
-/** JIC Messages always asks for the phone's own unlock: fingerprint or face, with the PIN, pattern or password as the fallback. */
+/** JIC Reach always asks for the phone's own unlock: fingerprint or face, with the PIN, pattern or password as the fallback. */
 export async function hasScreenLock(): Promise<boolean> {
   try {
     return (await LocalAuthentication.getEnrolledLevelAsync()) !== LocalAuthentication.SecurityLevel.NONE;
@@ -9,7 +9,7 @@ export async function hasScreenLock(): Promise<boolean> {
   }
 }
 
-export async function unlockWithDevice(promptMessage = "Unlock JIC Messages"): Promise<boolean> {
+export async function unlockWithDevice(promptMessage = "Unlock JIC Reach"): Promise<boolean> {
   try {
     const result = await LocalAuthentication.authenticateAsync({ promptMessage, disableDeviceFallback: false });
     return result.success;
@@ -19,4 +19,4 @@ export async function unlockWithDevice(promptMessage = "Unlock JIC Messages"): P
 }
 
 export const NO_SCREEN_LOCK_MESSAGE =
-  "To protect messages, JIC Messages needs a screen lock on this phone. Set a PIN, pattern, password, fingerprint or face unlock in your phone's Settings, then open the app again.";
+  "To protect messages, JIC Reach needs a screen lock on this phone. Set a PIN, pattern, password, fingerprint or face unlock in your phone's Settings, then open the app again.";

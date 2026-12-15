@@ -145,7 +145,7 @@ export default function Login() {
         keyboardShouldPersistTaps="handled"
       >
         <BrandLogo size={72} style={styles.logo} />
-        <Text style={styles.appName}>JIC Messages</Text>
+        <Text style={styles.appName}>JIC Reach</Text>
         <Text style={styles.tagline}>Your messages, wherever you are.</Text>
 
         <View style={styles.card}>

@@ -1,8 +1,8 @@
-# Privacy Policy — JIC Messages
+# Privacy Policy — JIC Reach
 
 Last updated: December 2026
 
-JIC Messages is an internal messaging companion for JIC Agents clients.
+JIC Reach is an internal messaging companion for JIC Agents clients.
 
 - Messages and authentication are handled through the JIC Agents backend (Supabase).
 - Biometric unlock (Face ID / fingerprint) stays on the device.

@@ -1,6 +1,6 @@
 {
   "name": "jic-messages",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@supabase/supabase-js": "^2.109.0",

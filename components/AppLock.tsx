@@ -65,7 +65,7 @@ export function AppLock({ children }: { children: ReactNode }) {
           <BrandLogo size={56} />
           {locked ? (
             <>
-              <Text style={styles.title}>JIC Messages is locked</Text>
+              <Text style={styles.title}>JIC Reach is locked</Text>
               <Text style={styles.body}>Unlock with your fingerprint, face, or phone PIN to continue.</Text>
               <PrimaryButton label="Unlock" onPress={unlock} busy={busy} style={styles.btn} />
             </>

@@ -39,11 +39,11 @@ export default function PriorityAlerts() {
         <SectionLabel>Do Not Disturb</SectionLabel>
         <Text style={styles.body}>
           {Platform.OS === "android"
-            ? "Android only lets alerts through Do Not Disturb if you allow it yourself. JIC Messages cannot turn this on for you, and some phones still silence alerts in Do Not Disturb."
-            : "iPhone only lets alerts through Do Not Disturb or Focus if you allow JIC Messages in your Focus settings."}
+            ? "Android only lets alerts through Do Not Disturb if you allow it yourself. JIC Reach cannot turn this on for you, and some phones still silence alerts in Do Not Disturb."
+            : "iPhone only lets alerts through Do Not Disturb or Focus if you allow JIC Reach in your Focus settings."}
         </Text>
         <Text style={styles.steps}>
-          {Platform.OS === "android" ? "Settings → Notifications → Do Not Disturb → Apps → add JIC Messages. On some phones the screen is called “Do Not Disturb access”." : "Settings → Focus → Do Not Disturb → Apps → add JIC Messages."}
+          {Platform.OS === "android" ? "Settings → Notifications → Do Not Disturb → Apps → add JIC Reach. On some phones the screen is called “Do Not Disturb access”." : "Settings → Focus → Do Not Disturb → Apps → add JIC Reach."}
         </Text>
         <PrimaryButton style={styles.gap} label="Open Do Not Disturb settings" variant="ghost" onPress={openDndSettings} />
       </Card>
